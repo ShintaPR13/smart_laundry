@@ -43,20 +43,38 @@ setState(() => _credentialsError = null);
 // Handle the form submission. Validate the form, check the credentials,
 //and navigate to the appropriate dashboard screen.
 void _submit() {
-final form = _formKey.currentState!;
-if (!form.validate()) return;
+final email = _emailController.text.trim();
+final password = _passwordController.text;
 
-final email = _emailController.text.trim().toLowerCase();
-final password =
-_passwordController.text.trim().toLowerCase();
+String? role;
 
-if (email == 'shinta@gmail.com' && password == '12345') {
-Navigator.of(context).push(
-MaterialPageRoute<void>(builder: (_) => const OwnerDashboard()),
+if (email == 'owner@gmail.com' &&
+password == '12345') {
+
+role = 'Owner';
+} else if (email == 'stevi@gmail.com' &&
+password == '12345') {
+
+role = 'Staff';
+}
+
+if (role != null) {
+Navigator.pushReplacement(
+context,
+MaterialPageRoute(
+builder: (context) =>
+DashboardScreen(role: role!),
+),
 );
-return;
 } else {
-setState(() => _credentialsError = 'Email atau kata sandi salah.');
+ScaffoldMessenger.of(context)
+.showSnackBar(
+const SnackBar(
+content: Text(
+'Email atau password salah',
+),
+),
+);
 }
 }
 
